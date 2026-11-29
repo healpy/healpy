@@ -17,6 +17,7 @@
 #
 #  For more information about Healpy, see https://github.com/healpy/healpy
 #
+from importlib import resources
 import logging
 
 log = logging.getLogger("healpy")
@@ -32,6 +33,7 @@ import copy
 import os
 
 from ._healpy_pixel_lib import UNSEEN
+from . import data as data_module
 
 pi = np.pi
 dtor = pi / 180.0
@@ -959,9 +961,8 @@ def create_colormap(cmap, badcolor="gray", bgcolor="white"):
     
     if cmap_is_string:
         if cmap in ["planck", "planck_log", "wmap"]:
-            datapath = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
-            cmap_path = os.path.join(datapath, f"{cmap}_cmap.dat")
-            cmap0 = matplotlib.colors.ListedColormap(np.loadtxt(cmap_path) / 255.0, cmap)
+            with resources.open_text(data_module, f"{cmap}_cmap.dat") as f:
+                cmap0 = matplotlib.colors.ListedColormap(np.loadtxt(f) / 255.0, cmap)
         else:
             cmap0 = plt.get_cmap(cmap)
     elif cmap_is_colormap_object:
