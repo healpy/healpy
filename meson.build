@@ -52,6 +52,11 @@ py.install_sources(
 )
 
 py.install_sources(
+    'lib/healpy/data/__init__.py',
+    subdir: 'healpy/data',
+)
+
+install_data(
     'lib/healpy/data/planck_cmap.dat',
     'lib/healpy/data/planck_log_cmap.dat',
     'lib/healpy/data/totcls.dat',
@@ -69,7 +74,7 @@ py.install_sources(
     'lib/healpy/data/weight_ring_n04096.fits',
     'lib/healpy/data/weight_ring_n08192.fits',
     'lib/healpy/data/wmap_cmap.dat',
-    subdir: 'healpy/data',
+    install_dir: py.get_install_dir() / 'healpy' / 'data',
 )
 
 foreach name, sources : {

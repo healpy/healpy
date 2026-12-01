@@ -20,6 +20,7 @@
 import logging
 from pathlib import Path
 import warnings
+from importlib import resources
 
 log = logging.getLogger("healpy")
 import numpy as np
@@ -52,7 +53,8 @@ class FutureChangeWarning(UserWarning):
     pass
 
 
-DATAPATH = Path(__file__).parent / "data"
+from . import data as data_module
+
 MAX_NSIDE = (
     8192  # The maximum nside up to which most operations (e.g. map2alm) will work
 )
@@ -358,7 +360,6 @@ def map2alm(
         alms = _sphtools.map2alm(
             maps,
             niter=iter,
-            datapath=datapath,
             use_weights=use_weights,
             lmax=lmax,
             mmax=mmax,
@@ -371,7 +372,6 @@ def map2alm(
             _sphtools.map2alm(
                 mm,
                 niter=iter,
-                datapath=datapath,
                 use_weights=use_weights,
                 lmax=lmax,
                 mmax=mmax,
@@ -2074,7 +2074,8 @@ def load_sample_spectra():
       f is the factor ell*(ell+1)/2pi (in general, plots show f * cl)
       cls is a sequence of the power spectra TT, EE, BB and TE
     """
-    cls = np.loadtxt(DATAPATH / "totcls.dat", unpack=True)
+    with resources.open_text(data_module, "totcls.dat") as f:
+        cls = np.loadtxt(f, unpack=True)
     ell = cls[0]
     f = ell * (ell + 1) / 2 / np.pi
     cls[1:, 1:] /= f[1:]
