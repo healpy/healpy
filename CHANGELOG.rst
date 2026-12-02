@@ -1,6 +1,7 @@
 Unreleased
 |
 
+* Packaging: declare ``GPL-2.0-or-later`` as the license in ``pyproject.toml``, matching the grant stated in every source file header and in the HEALPix C++ and libsharp sources that healpy builds against https://github.com/healpy/healpy/pull/1169
 * Dev: Removed the unmaintained root ``Dockerfile``, which still used end-of-life Python 3.7, and the orphaned ``requirements.txt`` that only the Dockerfile used https://github.com/healpy/healpy/pull/1155
 * Fixed ``ud_grade`` scaling the ``UNSEEN`` sentinel value when upgrading a map with a non-zero ``power``: pixels marked as ``UNSEEN`` now stay ``UNSEEN`` in the output instead of being multiplied by ``(nside_out/nside_in)**power``, so missing pixels remain recognized by ``mask_bad`` https://github.com/healpy/healpy/issues/1142
 * Fixed ``projplot``, ``projscatter`` and ``projtext`` silently doing nothing on figures created by ``projview``: they now draw on the matplotlib axes created by ``projview``, interpreting input coordinates in the frame of the displayed map (the ``rot``/``coord`` transformation of the view is applied automatically), and warn instead of silently returning ``None`` when the current axes is not a healpy map https://github.com/healpy/healpy/issues/1132
