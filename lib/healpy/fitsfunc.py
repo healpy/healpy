@@ -320,9 +320,13 @@ def write_map(
         if len(pix) == 0:
             raise ValueError("Invalid healpix map : empty partial map")
         m = [mm[mask] for mm in m]
-        ff = getformat(np.min_scalar_type(-pix.max()))
-        if ff is None:
+        # np.where returns the pixels in ascending order.
+        if pix[-1] <= np.iinfo(np.int16).max:
             ff = "I"
+        elif pix[-1] <= np.iinfo(np.int32).max:
+            ff = "J"
+        else:
+            ff = "K"
         cols.append(pf.Column(name="PIXEL", format=ff, array=pix, unit=None))
 
     for cn, cu, mm, curr_fitsformat in zip(column_names, column_units, m, fitsformat):
