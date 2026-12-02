@@ -243,8 +243,9 @@ def write_map(
       The map ordering is not modified by this function, the input map array
       should already be in the desired ordering (run `ud_grade` beforehand).
     fits_IDL : bool, optional
-      If True, reshapes columns in rows of 1024, otherwise all the data will
-      go in one column. Default: True
+      If True, full-sky maps larger than 1024 pixels use 1024 pixels per row when
+      divisible by 1024 and NSIDE pixels per row otherwise, as in HEALPix C++.
+      If False, each row contains one pixel. Default: True
     coord : str
       The coordinate system, typically 'E' for Ecliptic, 'G' for Galactic or 'C' for
       Celestial (equatorial)
@@ -329,11 +330,12 @@ def write_map(
         if len(mm) > 1024 and fits_IDL:
             # I need an ndarray, for reshape:
             mm2 = np.asarray(mm)
+            row_length = 1024 if mm2.size % 1024 == 0 else nside
             cols.append(
                 pf.Column(
                     name=cn,
-                    format="1024%s" % curr_fitsformat,
-                    array=mm2.reshape(mm2.size // 1024, 1024),
+                    format="%d%s" % (row_length, curr_fitsformat),
+                    array=mm2.reshape(-1, row_length),
                     unit=cu,
                 )
             )
