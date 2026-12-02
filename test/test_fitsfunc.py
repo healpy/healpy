@@ -5,10 +5,23 @@ import astropy.io.fits as pf
 import unittest
 import numpy as np
 import gzip
+import pytest
 
 import healpy
 from healpy.fitsfunc import *
 from healpy.sphtfunc import *
+
+
+@pytest.mark.parametrize("last_pixel", [11, 32767, 32768, 32769])
+def test_write_partial_pixel_indices(tmp_path, last_pixel):
+    m = np.full(healpy.nside2npix(64), UNSEEN)
+    m[[0, last_pixel]] = [1.0, 2.0]
+    filename = tmp_path / "partial.fits"
+    write_map(filename, m, partial=True)
+
+    with pf.open(filename) as hdus:
+        np.testing.assert_array_equal(hdus[1].data["PIXEL"], [0, last_pixel])
+    np.testing.assert_array_equal(read_map(filename), m)
 
 
 class TestFitsFunc(unittest.TestCase):
