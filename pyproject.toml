@@ -22,7 +22,8 @@ authors = [
     { name = "C. Rosset", email = "cyrille.rosset@apc.univ-paris-diderot.fr" },
     { name = "A. Zonca" },
 ]
-license = {text = "GPL-2.0-or-later"}
+license = "GPL-2.0-or-later"
+license-files = ["COPYING"]
 requires-python = ">=3.11"
 dependencies = ["numpy>=2.0.0", "astropy"]
 dynamic = ["version"]
