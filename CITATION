@@ -1,3 +1,7 @@
+The machine readable citation metadata for the software itself is maintained in
+CITATION.cff, which also records the Zenodo concept DOI, the DOI that always
+resolves to the latest release.
+
 Use of the HEALPix/healpy software package should be explicitly acknowledged in all publications in the following form:
 
 * an acknowledgment statement – "Some of the results in this paper have been derived using the healpy and HEALPix package"
