@@ -1,6 +1,7 @@
 Unreleased
 |
 
+* Docs: added a machine readable ``CITATION.cff``, which records the concept DOI ``10.5281/zenodo.2605425`` and the JOSS and HEALPix papers, and pointed the README acknowledgements and the ``CITATION`` file at it. The new ``Citation metadata`` workflow validates it against the CFF schema on pull requests and on every tag https://github.com/healpy/healpy/pull/1168
 * Dev: Removed the unmaintained root ``Dockerfile``, which still used end-of-life Python 3.7, and the orphaned ``requirements.txt`` that only the Dockerfile used https://github.com/healpy/healpy/pull/1155
 * Fixed ``ud_grade`` scaling the ``UNSEEN`` sentinel value when upgrading a map with a non-zero ``power``: pixels marked as ``UNSEEN`` now stay ``UNSEEN`` in the output instead of being multiplied by ``(nside_out/nside_in)**power``, so missing pixels remain recognized by ``mask_bad`` https://github.com/healpy/healpy/issues/1142
 * Fixed ``projplot``, ``projscatter`` and ``projtext`` silently doing nothing on figures created by ``projview``: they now draw on the matplotlib axes created by ``projview``, interpreting input coordinates in the frame of the displayed map (the ``rot``/``coord`` transformation of the view is applied automatically), and warn instead of silently returning ``None`` when the current axes is not a healpy map https://github.com/healpy/healpy/issues/1132
