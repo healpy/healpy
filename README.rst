@@ -192,9 +192,12 @@ Acknowledgements
    of the paper referring to the `HEALPix` web site, currently
    http://healpix.sf.net
 
-4. If you need to cite the software itself, use the DOI of the release you used,
-   or the concept DOI ``10.5281/zenodo.2605425``, which always resolves to the
-   latest release and is recorded in `CITATION.cff`_.
+4. Some venues additionally ask for the software itself to be cited as a
+   research object, for example in a computational reproducibility statement.
+   In that case, use the DOI of the release you used, or the concept DOI
+   ``10.5281/zenodo.2605425``, which always resolves to the latest release and
+   is recorded in `CITATION.cff`_. The papers in item 1 remain the preferred
+   citation.
 
 .. _CITATION file: https://github.com/healpy/healpy/blob/main/CITATION
 .. _CITATION.cff: https://github.com/healpy/healpy/blob/main/CITATION.cff
