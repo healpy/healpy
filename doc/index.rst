@@ -68,7 +68,7 @@ Review the changes in each release in the `CHANGELOG on Github <https://github.c
 Citing
 ------
 
-1. Cite the HEALPix and `healpy` papers, see the `CITATION file <https://github.com/healpy/healpy/blob/master/CITATION>`_ in the repository.
+1. Cite the HEALPix and `healpy` papers, see the machine readable `CITATION.cff <https://github.com/healpy/healpy/blob/main/CITATION.cff>`_ in the repository.
 
 2. Add an acknowledgment statement: "Some of the results in this paper have been
    derived using the `healpy` and `HEALPix` packages".

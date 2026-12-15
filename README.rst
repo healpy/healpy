@@ -182,8 +182,8 @@ List of contributors: https://github.com/healpy/healpy/graphs/contributors
 Acknowledgements
 ----------------
 
-1. Cite the HEALPix and `healpy` papers, see the `CITATION file`_ and the
-   machine readable `CITATION.cff`_ in the repository.
+1. Cite the HEALPix and `healpy` papers, see the machine readable
+   `CITATION.cff`_ in the repository.
 
 2. Add an acknowledgment statement: "Some of the results in this paper have been
    derived using the `healpy` and `HEALPix` packages".
@@ -199,5 +199,4 @@ Acknowledgements
    is recorded in `CITATION.cff`_. The papers in item 1 remain the preferred
    citation.
 
-.. _CITATION file: https://github.com/healpy/healpy/blob/main/CITATION
 .. _CITATION.cff: https://github.com/healpy/healpy/blob/main/CITATION.cff
