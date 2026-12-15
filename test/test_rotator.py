@@ -74,6 +74,11 @@ def test_rotate_map_polarization_with_spectrum():
     # Set ell=1 for EE to 1
     cl[1][2] = 1
     gal2ecl = Rotator(coord=["G", "E"])
+    # Seed the RNG so the assertion below is checked against a fixed
+    # realization (see the synfast docstring): unseeded, the summed
+    # absolute difference varies by more than an order of magnitude
+    # between runs and exceeds the 1e-2 threshold about one run in five.
+    np.random.seed(14)
     m_original = hp.synfast(cl, nside=nside, new=True)
     cl_from_m_original = hp.anafast(m_original)
     m_rotated = gal2ecl.rotate_map_pixel(m_original)
