@@ -5,10 +5,23 @@ import astropy.io.fits as pf
 import unittest
 import numpy as np
 import gzip
+import pytest
 
 import healpy
 from healpy.fitsfunc import *
 from healpy.sphtfunc import *
+
+
+@pytest.mark.parametrize("last_pixel", [11, 32767, 32768, 32769])
+def test_write_partial_pixel_indices(tmp_path, last_pixel):
+    m = np.full(healpy.nside2npix(64), UNSEEN)
+    m[[0, last_pixel]] = [1.0, 2.0]
+    filename = tmp_path / "partial.fits"
+    write_map(filename, m, partial=True)
+
+    with pf.open(filename) as hdus:
+        np.testing.assert_array_equal(hdus[1].data["PIXEL"], [0, last_pixel])
+    np.testing.assert_array_equal(read_map(filename), m)
 
 
 class TestFitsFunc(unittest.TestCase):
@@ -24,6 +37,16 @@ class TestFitsFunc(unittest.TestCase):
             self.assertEqual(read_m.ndim, 2)
             self.assertEqual(read_m.shape[1], 1024)
             self.assertTrue(np.all(self.m == read_m.flatten()))
+
+    def test_write_map_IDL_non_power_of_two(self):
+        nside = 10
+        m = np.arange(12 * nside**2, dtype=np.float64)
+        write_map(self.filename, m)
+        with pf.open(self.filename) as hdus:
+            rows = hdus[1].data.field(0)
+            self.assertEqual(rows.shape, (12 * nside, nside))
+            np.testing.assert_array_equal(rows.ravel(), m)
+        np.testing.assert_array_equal(read_map(self.filename), m)
 
     def test_write_map_units_string(self):
         write_map(self.filename, self.m, column_units="K")
