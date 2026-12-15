@@ -1,6 +1,7 @@
 Unreleased
 |
 
+* Dev: Mark the tests that download pixel-window functions or pixel weights with the standard ``remote_data`` marker, so that a plain ``pytest test/`` run is offline-friendly; CI passes ``--remote-data`` so coverage is unchanged https://github.com/healpy/healpy/pull/1177
 * Packaging: declare ``GPL-2.0-or-later`` as the license in ``pyproject.toml``, matching the grant stated in every source file header and in the HEALPix C++ and libsharp sources that healpy builds against https://github.com/healpy/healpy/pull/1169
 * Dev: Removed the unmaintained root ``Dockerfile``, which still used end-of-life Python 3.7, and the orphaned ``requirements.txt`` that only the Dockerfile used https://github.com/healpy/healpy/pull/1155
 * Fixed ``ud_grade`` scaling the ``UNSEEN`` sentinel value when upgrading a map with a non-zero ``power``: pixels marked as ``UNSEEN`` now stay ``UNSEEN`` in the output instead of being multiplied by ``(nside_out/nside_in)**power``, so missing pixels remain recognized by ``mask_bad`` https://github.com/healpy/healpy/issues/1142

@@ -43,6 +43,7 @@ def test_rotate_map_polarization():
         ) > 0.9, (pol + " comparison failed in rotate_map")
 
 
+@pytest.mark.remote_data
 def test_rotate_map_polarization_alms():
     lmax = 64
     map1 = hp.read_map(
