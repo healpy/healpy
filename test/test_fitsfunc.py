@@ -25,6 +25,16 @@ class TestFitsFunc(unittest.TestCase):
             self.assertEqual(read_m.shape[1], 1024)
             self.assertTrue(np.all(self.m == read_m.flatten()))
 
+    def test_write_map_IDL_non_power_of_two(self):
+        nside = 10
+        m = np.arange(12 * nside**2, dtype=np.float64)
+        write_map(self.filename, m)
+        with pf.open(self.filename) as hdus:
+            rows = hdus[1].data.field(0)
+            self.assertEqual(rows.shape, (12 * nside, nside))
+            np.testing.assert_array_equal(rows.ravel(), m)
+        np.testing.assert_array_equal(read_map(self.filename), m)
+
     def test_write_map_units_string(self):
         write_map(self.filename, self.m, column_units="K")
         with pf.open(self.filename) as f:
