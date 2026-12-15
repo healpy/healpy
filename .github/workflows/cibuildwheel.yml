@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: true
+          fetch-depth: 0
 
       - uses: actions/setup-python@v7
         with:
@@ -49,14 +49,15 @@ jobs:
           - os: ubuntu-22.04-arm
           - os: macos-15
           - os: macos-15-intel
+          - os: windows-2025
 
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: true
+          fetch-depth: 0
 
       - name: Build wheels
-        uses: pypa/cibuildwheel@v4.3.5
+        uses: pypa/cibuildwheel@v4.4.0
 
       - uses: actions/upload-artifact@v7
         with:

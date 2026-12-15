@@ -8,8 +8,10 @@ from libcpp.vector cimport vector
 from libc.math cimport sqrt, floor, fabs
 cimport libc
 from . import npix2nside, nside2npix
+from . import data as data_module
 from .pixelfunc import maptype, pix2ang
 import os
+from importlib import resources
 import cython
 from libcpp cimport bool as cbool
 
@@ -58,14 +60,6 @@ cdef extern from "healpix_data_io.h":
 cdef extern from "weight_utils.h":
     cdef void apply_fullweights (Healpix_Map[double] &map,
             vector[double] &wgt)
-
-DATAPATH = None
-
-def get_datapath():
-    global DATAPATH
-    if DATAPATH is None:
-        DATAPATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
-    return DATAPATH
 
 def map2alm_spin_healpy(maps, spin, lmax = None, mmax = None):
     """Computes the spinned alm of a 2 Healpix maps.
@@ -140,7 +134,6 @@ def map2alm_spin_healpy(maps, spin, lmax = None, mmax = None):
     # ring weights
     cdef arr[double] * w_arr = new arr[double]()
     cdef int i
-    cdef char *c_datapath
     w_arr.allocAndFill(2 * nside, 1.)
 
     map2alm_spin(M1[0], M2[0], A1[0], A2[0], spin, w_arr[0], False)
@@ -210,7 +203,7 @@ def alm2map_spin_healpy(alms, nside, spin, lmax, mmax=None):
     return maps
 
 def map2alm(m, lmax = None, mmax = None, niter = 3, use_weights = False,
-            datapath = None, gal_cut = 0, pixel_weights_filename=None):
+            gal_cut = 0, pixel_weights_filename=None):
     """Computes the alm of a Healpix map.
 
     Parameters
@@ -317,21 +310,9 @@ def map2alm(m, lmax = None, mmax = None, niter = 3, use_weights = False,
     # ring weights
     cdef arr[double] * w_arr = new arr[double]()
     cdef int i
-    cdef char *c_datapath
     if use_weights:
-        if datapath is None:
-            datapath = get_datapath()
-        # For Python3: datapath must be a str, bdatapath must be bytes
-        if isinstance(datapath, unicode) :
-            bdatapath = datapath.encode('UTF-8')
-        else :
-            bdatapath = datapath
-            datapath = datapath.decode('UTF-8')
-        c_datapath = bdatapath
-        weightfile = 'weight_ring_n%05d.fits' % (nside)
-        if not os.path.isfile(os.path.join(datapath, weightfile)):
-            raise IOError('Weight file not found in %s' % (datapath))
-        read_weight_ring(string(c_datapath), nside, w_arr[0])
+        with resources.path(data_module, f'weight_ring_n{nside:05d}.fits') as path:
+            read_weight_ring(bytes(path.parent), nside, w_arr[0])
         for i in range(w_arr.size()):
             w_arr[0][i] += 1
     else:
