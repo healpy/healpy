@@ -50,6 +50,9 @@ jobs:
           - os: macos-15
           - os: macos-15-intel
           - os: windows-2025
+          - os: ubuntu-24.04
+            platform: pyodide
+            build: "cp314-*"
 
     steps:
       - uses: actions/checkout@v7
@@ -58,10 +61,13 @@ jobs:
 
       - name: Build wheels
         uses: pypa/cibuildwheel@v4.4.0
+        env:
+          CIBW_PLATFORM: ${{ matrix.platform || 'auto' }}
+          CIBW_BUILD: ${{ matrix.build || '*' }}
 
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.os }}
+          name: ${{ matrix.platform || matrix.os }}
           path: wheelhouse/*
 
   publish:
