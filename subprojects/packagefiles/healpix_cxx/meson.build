@@ -5,10 +5,14 @@ project(
     default_options: ['cpp_std=c++11'],
 )
 inc = include_directories('cxxsupport', 'Healpix_cxx')
+
+# On Emscripten, it's better to link statically
+static = host_machine.system() == 'emscripten'
+
 meson.override_dependency(
     'healpix_cxx',
     declare_dependency(
-        link_with: shared_library(
+        link_with: build_target(
             'healpix_cxx',
             'cxxsupport/announce.cc',
             'cxxsupport/error_handling.cc',
@@ -45,7 +49,8 @@ meson.override_dependency(
                 dependency('zlib'),
                 dependency('openmp'),
             ],
-            install: true,
+            target_type: static ? 'static_library' : 'shared_library',
+            install: not static,
         ),
         include_directories: inc,
     ),

@@ -20,6 +20,16 @@ add_project_arguments(
     language: 'cpp',
 )
 
+if host_machine.system() == 'emscripten'
+    # Use Emscripten-ports zlib
+    meson.override_dependency(
+        'zlib',
+        declare_dependency(compile_args: '-sUSE_ZLIB=1'),
+    )
+    # Pyodide does not support pthreads
+    meson.override_dependency('openmp', declare_dependency())
+endif
+
 deps = [
     py.dependency(),
     dependency('numpy', version: '>=2.0.0'),
