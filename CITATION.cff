@@ -1,0 +1,84 @@
+cff-version: 1.2.0
+message: "If you use healpy in your work, please cite it as described in this file."
+
+title: "healpy: equal area pixelization and spherical harmonics transforms for data on the sphere in Python"
+abstract: >-
+  healpy is a Python package for pixelization, hierarchical indexing, and
+  spherical harmonic transforms of data on the sphere, for the HEALPix
+  tessellation. It provides map reading and writing, visualization, coordinate
+  rotation, and harmonic analysis used in cosmic microwave background and other
+  wide-field astronomy analyses.
+type: software
+keywords:
+  - astronomy
+  - cosmic microwave background
+  - cosmology
+  - HEALPix
+  - pixelization
+  - spherical harmonics
+
+authors:
+  - name: "The healpy developers"
+    website: "https://github.com/healpy/healpy"
+
+repository-code: "https://github.com/healpy/healpy"
+repository-artifact: "https://pypi.org/project/healpy"
+url: "https://healpy.readthedocs.io"
+license: GPL-2.0-or-later
+
+identifiers:
+  - type: doi
+    description: "Concept DOI, always resolves to the latest release"
+    value: "10.5281/zenodo.2605425"
+
+preferred-citation:
+  type: article
+  title: "healpy: equal area pixelization and spherical harmonics transforms for data on the sphere in Python"
+  authors:
+    - family-names: Zonca
+      given-names: Andrea
+    - family-names: Singer
+      given-names: Leo
+    - family-names: Lenz
+      given-names: Daniel
+    - family-names: Reinecke
+      given-names: Martin
+    - family-names: Rosset
+      given-names: Cyrille
+    - family-names: Hivon
+      given-names: Eric
+    - family-names: Górski
+      given-names: Krzysztof M.
+  journal: "Journal of Open Source Software"
+  volume: 4
+  issue: 35
+  start: 1298
+  year: 2019
+  doi: "10.21105/joss.01298"
+  url: "https://doi.org/10.21105/joss.01298"
+
+references:
+  - type: article
+    title: "HEALPix: A Framework for High-Resolution Discretization and Fast Analysis of Data Distributed on the Sphere"
+    authors:
+      - family-names: Górski
+        given-names: Krzysztof M.
+      - family-names: Hivon
+        given-names: Eric
+      - family-names: Banday
+        given-names: Anthony J.
+      - family-names: Wandelt
+        given-names: Benjamin D.
+      - family-names: Hansen
+        given-names: Frode K.
+      - family-names: Reinecke
+        given-names: Martin
+      - family-names: Bartelmann
+        given-names: Matthias
+    journal: "The Astrophysical Journal"
+    volume: 622
+    start: 759
+    end: 771
+    year: 2005
+    doi: "10.1086/427976"
+    url: "https://doi.org/10.1086/427976"
