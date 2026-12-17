@@ -99,8 +99,3 @@ repair-wheel-command = "delvewheel repair --ignore-existing -w {dest_dir} -v {wh
 [tool.meson-python]
 allow-windows-internal-shared-libs = true
 limited-api = true
-
-[tool.pytest.ini_options]
-markers = [
-    "remote_data: test downloads data from the network; run with --remote-data to enable it, skipped by default",
-]
