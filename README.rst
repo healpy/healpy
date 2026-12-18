@@ -63,7 +63,7 @@ https://healpy.readthedocs.io/en/latest/tutorial.html, or execute it on `mybinde
 Requirements
 ------------
 
-* `Python <http://www.python.org>`_ 3.10, 3.11, 3.12, 3.13, or 3.14
+* `Python <http://www.python.org>`_ 3.11, 3.12, 3.13, 3.14, or 3.15
 
 * `Numpy <http://numpy.scipy.org/>`_ (tested with version >=1.19)
 
@@ -101,8 +101,7 @@ However, if you have them installed already, Healpy should detect and reuse
 them instead of building them from source. To use your own installations of
 `HEALPix` and cfitsio, you will also need:
 
-* `pkg-config <http://pkg-config.freedesktop.org>`_ (pykg-config fallback if
-  pkg-config is missing)
+* `pkg-config <http://pkg-config.freedesktop.org>`_
 
 * `HEALPix
   <http://sourceforge.net/projects/healpix/files/Healpix_3.11/autotools_packages/>`_
@@ -125,7 +124,8 @@ Known issues
   against `-lgomp`, then this typically means that Healpy detected an
   already-installed `HEALPix` C++ library that was built with OpenMP support, but
   you are trying to build Healpy with a compiler that does not support OpenMP.
-  Try cleaning the build with `python setup.py clean --all`, and set the
+  Try removing the build directory (see the "Clean" section of `INSTALL.rst
+  <https://github.com/healpy/healpy/blob/main/INSTALL.rst>`_), and set the
   environment variables `CC` and `CXX` to point to an OpenMP-capable compiler,
   such as gcc/g++.
 
@@ -182,7 +182,8 @@ List of contributors: https://github.com/healpy/healpy/graphs/contributors
 Acknowledgements
 ----------------
 
-1. Cite the HEALPix and `healpy` papers, see the `CITATION file <https://github.com/healpy/healpy/blob/master/CITATION>`_ in the repository.
+1. Cite the HEALPix and `healpy` papers, see the machine readable
+   `CITATION.cff`_ in the repository.
 
 2. Add an acknowledgment statement: "Some of the results in this paper have been
    derived using the `healpy` and `HEALPix` packages".
@@ -190,3 +191,12 @@ Acknowledgements
 3. at the first use of the `HEALPix` acronym, a footnote placed in the main body
    of the paper referring to the `HEALPix` web site, currently
    http://healpix.sf.net
+
+4. Some venues additionally ask for the software itself to be cited as a
+   research object, for example in a computational reproducibility statement.
+   In that case, use the DOI of the release you used, or the concept DOI
+   ``10.5281/zenodo.2605425``, which always resolves to the latest release and
+   is recorded in `CITATION.cff`_. The papers in item 1 remain the preferred
+   citation.
+
+.. _CITATION.cff: https://github.com/healpy/healpy/blob/main/CITATION.cff
