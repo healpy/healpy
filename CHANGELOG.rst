@@ -1,6 +1,7 @@
 Unreleased
 |
 
+* Dev: Mark the tests that download pixel-window functions or pixel weights with the standard ``remote_data`` marker, so that a plain ``pytest test/`` run is offline-friendly; CI passes ``--remote-data`` so coverage is unchanged https://github.com/healpy/healpy/pull/1177
 * Docs: added a machine readable ``CITATION.cff``, which records the concept DOI ``10.5281/zenodo.2605425`` and the JOSS and HEALPix papers, pointed the README acknowledgements and the documentation citing section at it, and removed the legacy plain text ``CITATION`` file, which duplicated the acknowledgement statement in the README and the paper records in ``CITATION.cff``. The new ``Citation metadata`` workflow validates it against the CFF schema on pull requests and on every tag https://github.com/healpy/healpy/pull/1168
 * Dev: Removed the unmaintained root ``Dockerfile``, which still used end-of-life Python 3.7, and the orphaned ``requirements.txt`` that only the Dockerfile used https://github.com/healpy/healpy/pull/1155
 * Fixed ``ud_grade`` scaling the ``UNSEEN`` sentinel value when upgrading a map with a non-zero ``power``: pixels marked as ``UNSEEN`` now stay ``UNSEEN`` in the output instead of being multiplied by ``(nside_out/nside_in)**power``, so missing pixels remain recognized by ``mask_bad`` https://github.com/healpy/healpy/issues/1142

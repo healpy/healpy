@@ -70,4 +70,4 @@ jobs:
         run: pytest --doctest-plus --doctest-cython --pyargs healpy
 
       - name: Run test suite
-        run: pytest test/
+        run: pytest --remote-data=any test/

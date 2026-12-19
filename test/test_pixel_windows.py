@@ -5,6 +5,7 @@ from astropy.utils import data as astro_data
 from urllib.error import URLError
 
 
+@pytest.mark.remote_data
 def test_pixwin_download(monkeypatch):
     """Test that pixwin downloads and caches the file using astropy if not present locally."""
     import healpy as hp
