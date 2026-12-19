@@ -17,6 +17,7 @@ def create_reference_alm():
     return lmax, input_alm, m
 
 
+@pytest.mark.remote_data
 def test_astropy_download_file():
     data.conf.dataurl = "https://healpy.github.io/healpy-data/"
     print(

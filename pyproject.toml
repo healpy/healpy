@@ -34,6 +34,7 @@ test = [
     "pytest-astropy-header",
     "pytest-cython",
     "pytest-doctestplus",
+    "pytest-remotedata",
     "requests",
     "matplotlib",
     "scipy",
