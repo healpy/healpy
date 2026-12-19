@@ -1623,8 +1623,8 @@ def fit_dipole(m, nest=False, bad=UNSEEN, gal_cut=0):
         bunchsize = npix
     aa = np.zeros((4, 4), dtype=np.float64)
     v = np.zeros(4, dtype=np.float64)
-    for ibunch in range(npix // bunchsize):
-        ipix = np.arange(ibunch * bunchsize, (ibunch + 1) * bunchsize)
+    for start in range(0, npix, bunchsize):
+        ipix = np.arange(start, min(start + bunchsize, npix))
         ipix = ipix[(m.flat[ipix] != bad) & (np.isfinite(m.flat[ipix]))]
         x, y, z = pix2vec(nside, ipix, nest)
         if gal_cut > 0:
@@ -1703,8 +1703,8 @@ def remove_dipole(
     else:
         bunchsize = npix
     mono, dipole = fit_dipole(m, nest=nest, bad=bad, gal_cut=gal_cut)
-    for ibunch in range(npix // bunchsize):
-        ipix = np.arange(ibunch * bunchsize, (ibunch + 1) * bunchsize)
+    for start in range(0, npix, bunchsize):
+        ipix = np.arange(start, min(start + bunchsize, npix))
         ipix = ipix[(m.flat[ipix] != bad) & (np.isfinite(m.flat[ipix]))]
         x, y, z = pix2vec(nside, ipix, nest)
         m.flat[ipix] -= dipole[0] * x
@@ -1760,8 +1760,8 @@ def fit_monopole(m, nest=False, bad=UNSEEN, gal_cut=0):
     else:
         bunchsize = npix
     aa = v = 0.0
-    for ibunch in range(npix // bunchsize):
-        ipix = np.arange(ibunch * bunchsize, (ibunch + 1) * bunchsize)
+    for start in range(0, npix, bunchsize):
+        ipix = np.arange(start, min(start + bunchsize, npix))
         ipix = ipix[(m.flat[ipix] != bad) & (np.isfinite(m.flat[ipix]))]
         x, y, z = pix2vec(nside, ipix, nest)
         if gal_cut > 0:
@@ -1820,8 +1820,8 @@ def remove_monopole(
     else:
         bunchsize = npix
     mono = fit_monopole(m, nest=nest, bad=bad, gal_cut=gal_cut)
-    for ibunch in range(npix // bunchsize):
-        ipix = np.arange(ibunch * bunchsize, (ibunch + 1) * bunchsize)
+    for start in range(0, npix, bunchsize):
+        ipix = np.arange(start, min(start + bunchsize, npix))
         ipix = ipix[(m.flat[ipix] != bad) & (np.isfinite(m.flat[ipix]))]
         x, y, z = pix2vec(nside, ipix, nest)
         m.flat[ipix] -= mono

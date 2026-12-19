@@ -140,6 +140,38 @@ class TestPixelFunc(unittest.TestCase):
         self.assertAlmostEqual(d[1], dipole[1])
         self.assertAlmostEqual(d[2], dipole[2])
 
+    def test_remove_monopole_odd_ring_nside(self):
+        nside = 129
+        signal = np.ones(12 * nside**2)
+        signal[-12:] = 2.0
+        residual, mono = remove_monopole(signal, fitval=True)
+
+        # healpy accumulates the monopole over bunches of pixels, while this
+        # reference is a single full-map mean; on some platforms (e.g.
+        # aarch64) the two reduction orders differ by ~1e-12, so keep atol
+        # well above that (the pre-fix regression is ~6e-5)
+        expected = signal.mean()
+        np.testing.assert_allclose(mono, expected, rtol=0, atol=1e-10)
+        np.testing.assert_allclose(residual, signal - expected, rtol=0, atol=1e-10)
+
+    def test_remove_dipole_odd_ring_nside(self):
+        nside = 129
+        npix = 12 * nside**2
+        signal = np.ones(npix)
+        signal[-12:] = 2.0
+        residual, mono, dipole = remove_dipole(signal, fitval=True)
+
+        design = np.column_stack((np.ones(npix), *pix2vec(nside, np.arange(npix))))
+        expected = np.linalg.lstsq(design, signal, rcond=None)[0]
+        # healpy accumulates the normal equations in bunches and solves
+        # inv(aa) @ v, while this reference uses lstsq on the full design
+        # matrix; on aarch64 the two differ by ~1.6e-12, so keep atol well
+        # above that (the pre-fix regression is ~6e-5)
+        np.testing.assert_allclose(np.r_[mono, dipole], expected, rtol=0, atol=1e-10)
+        np.testing.assert_allclose(
+            residual, signal - design @ expected, rtol=0, atol=1e-10
+        )
+
     def test_boundaries(self):
         """Test whether the boundary shapes look sane"""
         for lgNside in range(1, 5):
