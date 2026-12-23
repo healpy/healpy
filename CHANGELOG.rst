@@ -1,6 +1,7 @@
 Unreleased
 |
 
+* Updated bundled ``cfitsio`` to 4.8.0, a security release https://github.com/HEASARC/cfitsio/releases/tag/cfitsio-4.8.0 https://github.com/healpy/healpy/pull/1182
 * Fixed ``fit_dipole``, ``remove_dipole``, ``fit_monopole`` and ``remove_monopole`` dropping the final 12 pixels of the map for odd (non-power-of-two) ``nside`` larger than 128: the last partial bunch is now included in both the fit and the subtraction https://github.com/healpy/healpy/pull/1173
 * Dev: Mark the tests that download pixel-window functions or pixel weights with the standard ``remote_data`` marker, so that a plain ``pytest test/`` run is offline-friendly; CI passes ``--remote-data`` so coverage is unchanged https://github.com/healpy/healpy/pull/1177
 * Docs: added a machine readable ``CITATION.cff``, which records the concept DOI ``10.5281/zenodo.2605425`` and the JOSS and HEALPix papers, pointed the README acknowledgements and the documentation citing section at it, and removed the legacy plain text ``CITATION`` file, which duplicated the acknowledgement statement in the README and the paper records in ``CITATION.cff``. The new ``Citation metadata`` workflow validates it against the CFF schema on pull requests and on every tag https://github.com/healpy/healpy/pull/1168
