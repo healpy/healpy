@@ -1,6 +1,7 @@
 Unreleased
 |
 
+* Fixed ``query_disc`` with ``inclusive=True`` aborting the Python process when ``fact * nside`` is larger than 2**29: ``query_disc`` and ``query_polygon`` now raise a ``ValueError`` for such an oversampling factor (``query_polygon`` raised ``RuntimeError: Unknown exception``), and C++ errors from ``query_disc`` are translated into Python exceptions https://github.com/healpy/healpy/issues/1184
 * Updated bundled ``cfitsio`` to 4.8.0, a security release https://github.com/HEASARC/cfitsio/releases/tag/cfitsio-4.8.0 https://github.com/healpy/healpy/pull/1182
 * Fixed ``fit_dipole``, ``remove_dipole``, ``fit_monopole`` and ``remove_monopole`` dropping the final 12 pixels of the map for odd (non-power-of-two) ``nside`` larger than 128: the last partial bunch is now included in both the fit and the subtraction https://github.com/healpy/healpy/pull/1173
 * Dev: Mark the tests that download pixel-window functions or pixel weights with the standard ``remote_data`` marker, so that a plain ``pytest test/`` run is offline-friendly; CI passes ``--remote-data`` so coverage is unchanged https://github.com/healpy/healpy/pull/1177

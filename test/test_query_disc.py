@@ -1,4 +1,6 @@
 import unittest
+
+import pytest
 import numpy as np
 
 from healpy import query_disc, query_polygon, query_strip, boundaries, nside2npix, nside2resol, ang2vec
@@ -307,3 +309,42 @@ class TestQueryDisc(unittest.TestCase):
         with self.assertRaises(ValueError) as cm:
             query_strip(self.NSIDE, np.radians(30), np.radians(60), buff=buff, return_ranges=True)
         self.assertIn("Cannot use both", str(cm.exception))
+
+
+TRIANGLE = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]])
+
+
+def _inclusive_query(func, nside, fact, nest):
+    if func is query_disc:
+        return query_disc(nside, [1, 0, 0], 1e-8, inclusive=True, fact=fact, nest=nest)
+    return query_polygon(nside, TRIANGLE * 1e-8 + [1, 0, 0], inclusive=True, fact=fact, nest=nest)
+
+
+@pytest.mark.parametrize("func", [query_disc, query_polygon])
+@pytest.mark.parametrize("nest", [False, True])
+@pytest.mark.parametrize(
+    "nside, fact", [(2**28, 4), (2**27, 8), (2**20, 1024), (2**29, 2)]
+)
+def test_inclusive_oversampling_too_large(func, nest, nside, fact):
+    """fact*nside above 2**29 is rejected by HEALPix C++; it must raise a
+    ValueError instead of aborting the interpreter (query_disc) or raising
+    an opaque RuntimeError (query_polygon)."""
+    with pytest.raises(ValueError, match=r"fact\*nside must not exceed 2\*\*29"):
+        _inclusive_query(func, nside, fact, nest)
+
+
+@pytest.mark.parametrize("func", [query_disc, query_polygon])
+@pytest.mark.parametrize(
+    "nside, fact, nest",
+    [(2**27, 4, True), (2**28, 2, True), (2**20, 512, True), (2**20, 512, False)],
+)
+def test_inclusive_oversampling_at_limit(func, nside, fact, nest):
+    assert len(_inclusive_query(func, nside, fact, nest)) > 0
+
+
+@pytest.mark.parametrize("func", [query_disc, query_polygon])
+def test_inclusive_oversampling_ring_non_power_of_two(func):
+    nside = 3 * 2**20  # (2**29) // nside == 170
+    assert len(_inclusive_query(func, nside, 170, False)) > 0
+    with pytest.raises(ValueError, match=r"fact\*nside must not exceed 2\*\*29"):
+        _inclusive_query(func, nside, 171, False)

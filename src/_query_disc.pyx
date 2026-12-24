@@ -35,7 +35,8 @@ def query_disc(nside, vec, radius, inclusive = False, fact = 4, nest = False, np
     fact : int, optional
       Only used when inclusive=True. The overlapping test will be done at
       the resolution fact*nside. For NESTED ordering, fact must be a power of 2, less than 2**30,
-      else it can be any positive integer. Default: 4.
+      else it can be any positive integer. In both cases fact*nside must not exceed
+      2**29, the largest supported nside. Default: 4.
     nest: bool, optional
       if True, assume NESTED pixel ordering, otherwise, RING pixel ordering
     buff: int array, optional
@@ -87,6 +88,7 @@ def query_disc(nside, vec, radius, inclusive = False, fact = 4, nest = False, np
         if nest and (factor == 0 or (factor & (factor - 1) != 0)):
             raise ValueError('fact must be a power of 2, less than 2**30 when '
                              'nest is True (fact=%d)' % (fact))
+        _check_oversampling(nside, factor)
         hb.query_disc_inclusive(ptg, radius, pixset, factor)
     else:
         hb.query_disc(ptg, radius, pixset)
@@ -115,7 +117,8 @@ def query_polygon(nside, vertices, inclusive = False, fact = 4, nest = False, np
     fact : int, optional
       Only used when inclusive=True. The overlapping test will be done at
       the resolution fact*nside. For NESTED ordering, fact must be a power of 2, less than 2**30,
-      else it can be any positive integer. Default: 4.
+      else it can be any positive integer. In both cases fact*nside must not exceed
+      2**29, the largest supported nside. Default: 4.
     nest: bool, optional
       if True, assume NESTED pixel ordering, otherwise, RING pixel ordering
     buff: int array, optional
@@ -173,6 +176,7 @@ def query_polygon(nside, vertices, inclusive = False, fact = 4, nest = False, np
         if nest and (factor == 0 or (factor & (factor - 1) != 0)):
             raise ValueError('fact must be a power of 2, less than 2**30 when '
                              'nest is True (fact=%d)' % (fact))
+        _check_oversampling(nside, factor)
         hb.query_polygon_inclusive(vert, pixset, factor)
     else:
         hb.query_polygon(vert, pixset)
@@ -181,6 +185,14 @@ def query_polygon(nside, vertices, inclusive = False, fact = 4, nest = False, np
         return rangeset_to_array(pixset)
     else:
         return pixset_to_array(pixset, buff)
+
+def _check_oversampling(nside, factor):
+    """Raise a ValueError when the inclusive oversampling resolution
+    ``factor * nside`` is larger than the largest supported nside, 2**29,
+    which the HEALPix C++ library rejects."""
+    if factor > (1 << 29) // nside:
+        raise ValueError('fact*nside must not exceed 2**29 for inclusive '
+                         'queries (nside=%d, fact=%d)' % (nside, factor))
 
 def query_strip(nside, theta1, theta2, inclusive = False, nest = False, np.ndarray[np.int64_t, ndim=1] buff=None, return_ranges=False):
     """Returns pixels whose centers lie within the colatitude range
