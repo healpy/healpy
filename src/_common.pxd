@@ -97,9 +97,9 @@ cdef extern from "healpix_base.h":
        double max_pixrad(I ring)
        void boundaries(I pix, size_t step, vector[vec3] &out)
        arr[int] swap_cycles()
-       void query_disc(pointing ptg, double radius, rangeset[I]& pixset) 
+       void query_disc(pointing ptg, double radius, rangeset[I]& pixset) except +
        void query_disc_inclusive(pointing ptg, double radius,
-                                 rangeset[I]& pixset, int fact)
+                                 rangeset[I]& pixset, int fact) except +
        void query_polygon(vector[pointing] vert, rangeset[I]& pixset) except +
        void query_polygon_inclusive(vector[pointing] vert,
                                     rangeset[I]& pixset, int fact) except +
