@@ -215,6 +215,24 @@ class TestSphtFunc(unittest.TestCase):
             output = hp.alm2map(alm, nside)
             np.testing.assert_allclose(input, output, atol=1e-4)
 
+    def test_synalm_mmax(self):
+        # with mmax < lmax, synalm used to write to (l, m > mmax),
+        # past the end of the alm array
+        from healpy import _healpy_sph_transform_lib as sphtlib
+
+        lmax = 16
+        mmax = 8
+        size = hp.Alm.getsize(lmax, mmax)
+        buf = np.ones(hp.Alm.getsize(lmax), dtype=np.complex128)
+        cl = np.full(lmax + 1, 4.0)
+        sphtlib._synalm([cl], [buf[:size]], lmax, mmax)
+        np.testing.assert_array_equal(buf[size:], 1.0)
+        np.testing.assert_allclose(buf[: lmax + 1], 2.0)
+        np.testing.assert_allclose(buf[lmax + 1 : size], np.sqrt(2.0))
+
+        alm = hp.synalm(cl, lmax=lmax, mmax=mmax)
+        self.assertEqual(alm.shape, (size,))
+
     def test_map2alm_pol(self):
         tmp = [np.empty(o.size * 2) for o in self.mapiqu]
         for t, o in zip(tmp, self.mapiqu):

@@ -923,7 +923,7 @@ static PyObject *healpy_synalm(PyObject *self, PyObject *args,
       DBGPRINTF("\n");
 
       /* m > 1 */
-      for( int m=1; m<=l; m++ )
+      for( int m=1; m<=l && m<=mmax; m++ )
         {
           DBGPRINTF("   m=%d: ", m);
           for( int i=nalm-1; i>=0; i-- )
