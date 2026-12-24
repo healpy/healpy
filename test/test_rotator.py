@@ -3,6 +3,7 @@ from __future__ import division
 import pytest
 
 import numpy as np
+from astropy.utils import NumpyRNGContext
 
 import healpy as hp
 from healpy import Rotator
@@ -75,7 +76,8 @@ def test_rotate_map_polarization_with_spectrum():
     # Set ell=1 for EE to 1
     cl[1][2] = 1
     gal2ecl = Rotator(coord=["G", "E"])
-    m_original = hp.synfast(cl, nside=nside, new=True)
+    with NumpyRNGContext(14):
+        m_original = hp.synfast(cl, nside=nside, new=True)
     cl_from_m_original = hp.anafast(m_original)
     m_rotated = gal2ecl.rotate_map_pixel(m_original)
     cl_from_m_rotated = hp.anafast(m_rotated)
