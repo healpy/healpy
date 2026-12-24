@@ -1,6 +1,7 @@
 Unreleased
 |
 
+* Fixed ``synalm`` (and ``synfast``) writing past the end of the ``alm`` arrays when ``mmax`` is smaller than ``lmax``, which corrupted memory and could crash the interpreter
 * Updated bundled ``cfitsio`` to 4.8.0, a security release https://github.com/HEASARC/cfitsio/releases/tag/cfitsio-4.8.0 https://github.com/healpy/healpy/pull/1182
 * Fixed ``fit_dipole``, ``remove_dipole``, ``fit_monopole`` and ``remove_monopole`` dropping the final 12 pixels of the map for odd (non-power-of-two) ``nside`` larger than 128: the last partial bunch is now included in both the fit and the subtraction https://github.com/healpy/healpy/pull/1173
 * Dev: Mark the tests that download pixel-window functions or pixel weights with the standard ``remote_data`` marker, so that a plain ``pytest test/`` run is offline-friendly; CI passes ``--remote-data`` so coverage is unchanged https://github.com/healpy/healpy/pull/1177
