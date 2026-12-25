@@ -146,3 +146,16 @@ def test_euler(select, FK4):
 def test_euler_matrix_new(X, Y, ZYX):
     out = euler_matrix_new(10, 10, 10, X=X, Y=Y, ZYX=ZYX, deg=True)
     np.testing.assert_array_equal(np.isnan(out), 0)
+
+
+def test_vec2dir_nan_keeps_other_vectors():
+    vec = np.array([[1.0, np.nan, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, 0.0]])
+    expected = hp.vec2ang(vec.T)
+    for out in (hp.vec2dir(vec), hp.vec2dir(*vec)):
+        assert np.shape(out) == (2, 3)
+        np.testing.assert_allclose(out[0], expected[0])
+        np.testing.assert_allclose(out[1], expected[1])
+    lon, lat = hp.vec2dir(vec, lonlat=True)
+    np.testing.assert_allclose(lat, [0.0, np.nan, 0.0])
+    assert np.shape(hp.vec2dir(np.full((3, 2), np.nan))) == (2, 2)
+    assert np.isnan(hp.vec2dir([np.nan, 0.0, 0.0])).all()

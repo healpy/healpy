@@ -651,8 +651,6 @@ def vec2dir(vec, vy=None, vz=None, lonlat=False):
     --------
     :func:`dir2vec`, :func:`pixelfunc.ang2vec`, :func:`pixelfunc.vec2ang`
     """
-    if np.any(np.isnan(vec)):
-        return np.nan, np.nan
     if vy is None and vz is None:
         vx, vy, vz = vec
     elif vy is not None and vz is not None:
