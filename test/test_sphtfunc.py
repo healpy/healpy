@@ -451,6 +451,23 @@ class TestSphtFunc(unittest.TestCase):
         pixwin = hp.pixwin(nside, lmax=lmax)
         self.assertEqual(len(pixwin) - 1, lmax)
 
+    @pytest.mark.remote_data
+    def test_pixwin_values(self):
+        # HEALPix Primer, eqs. 34 and 36: w_l^2 is 4 pi times the power spectrum
+        # of the normalized indicator map of a pixel, averaged over all the pixels
+        nside = 2
+        nside_fine = 128
+        npix = hp.nside2npix(nside)
+        subpixels = np.arange(hp.nside2npix(nside_fine)).reshape(npix, -1)
+        cl = np.zeros(3 * nside)
+        for ipix_nest in subpixels:
+            m = np.zeros(hp.nside2npix(nside_fine))
+            m[hp.nest2ring(nside_fine, ipix_nest)] = 1 / hp.nside2pixarea(nside)
+            cl += hp.anafast(m, lmax=3 * nside - 1)
+        expected = np.sqrt(4 * np.pi * cl / npix)
+        # building the pixels from nside=128 subpixels costs up to 9e-5
+        np.testing.assert_allclose(hp.pixwin(nside), expected, rtol=2e-4)
+
     def test_getlm_overflow(self):
         # test that overflow raises valueerror
         with self.assertRaises(AssertionError):
